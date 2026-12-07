@@ -30,3 +30,22 @@ chapters:
   - file: UTS/07_visualisasi_prediksi_raster_jatim
   - file: UTS/08_streamlit_app
   - file: UTS/09_kesimpulan
+- file: audio/index
+  sections:
+  - file: audio/business-understanding
+  - file: audio/data-understanding
+  - file: audio/crawling
+  - file: audio/preprocessing
+  - file: audio/feature-extraction
+  - file: audio/modeling
+  - file: audio/evaluation
+  - file: audio/deployment
+  - file: audio/conclusion
+- file: k-img/index
+  sections:
+  - file: k-img/01_business_understanding
+  - file: k-img/02_data_understanding
+  - file: k-img/03_data_preparation
+  - file: k-img/04_modeling_evaluasi
+  - file: k-img/05_deployment
+  - file: k-img/06_kesimpulan
