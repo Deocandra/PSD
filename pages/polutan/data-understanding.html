@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -251,6 +251,27 @@
 <li class="toctree-l2"><a class="reference internal" href="../../UTS/07_visualisasi_prediksi_raster_jatim.html">07. Visualisasi Prediksi Menyeluruh: Skala Raster Jawa Timur</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../UTS/08_streamlit_app.html">08. Deployment Aplikasi Web Dashboard: Streamlit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../UTS/09_kesimpulan.html">09. Kesimpulan &amp; Rekomendasi Ilmiah</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../audio/index.html">Sistem Klasifikasi Audio Berisik dan Non-berisik</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/business-understanding.html">Business Understanding — Latar Belakang, Tujuan, dan Rumusan Masalah</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/data-understanding.html">Data Understanding — Deskripsi Dataset dan Eksplorasi Awal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/crawling.html">Crawling Data — Proses Pengumpulan Data Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/preprocessing.html">Preprocessing — Pembersihan dan Persiapan Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/feature-extraction.html">Feature Extraction — Ekstraksi Fitur dari Sinyal Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/modeling.html">Modeling — Pembangunan Model Klasifikasi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/evaluation.html">Evaluation — Evaluasi Performa Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/deployment.html">Deployment — Sistem Inferensi Aplikasi Web Streamlit &amp; Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../audio/conclusion.html">Conclusion — Kesimpulan dan Saran Pengembangan Lanjutan</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../k-img/index.html">Klasifikasi Kerapihan Sepatu Menggunakan Citra Digital</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../k-img/01_business_understanding.html">01. Business Understanding &amp; Problem Framing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../k-img/02_data_understanding.html">02. Data Understanding: Eksplorasi Dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../k-img/03_data_preparation.html">03. Data Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../k-img/04_modeling_evaluasi.html">04. Modeling &amp; Evaluasi: Extra Trees</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../k-img/05_deployment.html">05. Deployment: Aplikasi Web Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../k-img/06_kesimpulan.html">06. Kesimpulan &amp; Rekomendasi Ilmiah</a></li>
 </ul>
 </details></li>
 </ul>
@@ -522,71 +543,13 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/NO2.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>feature_index</th>
-      <th>NO2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-07-21T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000024</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-07-15T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000033</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-07-20T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000030</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2026-07-17T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000035</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2026-07-16T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000031</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 <ol class="arabic simple" start="2">
 <li><p>SO₂</p></li>
@@ -598,70 +561,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/SO2.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/SO2.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>feature_index</th>
-      <th>SO2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-09-25T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000107</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-09-27T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000038</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-09-23T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000155</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-09-24T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.000097</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-09-21T00:00:00.000Z</td>
-      <td>0</td>
-      <td>-0.000024</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 <ol class="arabic simple" start="3">
 <li><p>O₃</p></li>
@@ -673,70 +578,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/O3.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/O3.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>feature_index</th>
-      <th>O3</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-11-20T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.114528</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-11-19T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.116565</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-11-17T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.115491</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-11-22T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.114391</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-11-23T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.112889</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 <ol class="arabic simple" start="4">
 <li><p>CO</p></li>
@@ -748,70 +595,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/CO.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/CO.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>feature_index</th>
-      <th>CO</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-09-20T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.026309</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-09-16T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.033442</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-09-18T00:00:00.000Z</td>
-      <td>0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-09-15T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.026634</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-09-14T00:00:00.000Z</td>
-      <td>0</td>
-      <td>0.027013</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 </section>
 <section id="normalisasi-tanggal">
@@ -844,64 +633,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/NO2_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/NO2_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>NO2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2026-07-21</td>
-      <td>0.000024</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2026-07-15</td>
-      <td>0.000033</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2026-07-20</td>
-      <td>0.000030</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2026-07-17</td>
-      <td>0.000035</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2026-07-16</td>
-      <td>0.000031</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 <ol class="arabic simple" start="2">
 <li><p>SO₂</p></li>
@@ -913,64 +650,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/SO2_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/SO2_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>SO2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-09-25</td>
-      <td>0.000107</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-09-27</td>
-      <td>0.000038</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-09-23</td>
-      <td>0.000155</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-09-24</td>
-      <td>0.000097</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-09-21</td>
-      <td>-0.000024</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 <ol class="arabic simple" start="3">
 <li><p>O₃</p></li>
@@ -982,64 +667,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/O3_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/O3_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>O3</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-11-20</td>
-      <td>0.114528</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-11-19</td>
-      <td>0.116565</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-11-17</td>
-      <td>0.115491</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-11-22</td>
-      <td>0.114391</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-11-23</td>
-      <td>0.112889</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 <ol class="arabic simple" start="4">
 <li><p>CO</p></li>
@@ -1051,64 +684,12 @@ Authenticated using device code flow.
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/CO_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/CO_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>CO</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-09-20</td>
-      <td>0.026309</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-09-16</td>
-      <td>0.033442</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-09-18</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-09-15</td>
-      <td>0.026634</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-09-14</td>
-      <td>0.027013</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 </section>
 </section>
@@ -1124,7 +705,7 @@ Authenticated using device code flow.
 <h3>Tanggal yang Hilang<a class="headerlink" href="#tanggal-yang-hilang" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 
 <span class="n">start_date</span> <span class="o">=</span> <span class="s2">&quot;2025-08-25&quot;</span>
 <span class="n">end_date</span>   <span class="o">=</span> <span class="s2">&quot;2026-08-25&quot;</span>
@@ -1138,14 +719,6 @@ Authenticated using device code flow.
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NO2: jumlah hari missing = 1
-SO2: jumlah hari missing = 1
-O3: jumlah hari missing = 1
-CO: jumlah hari missing = 1
-</pre></div>
-</div>
-</div>
 </div>
 <p>Hasilnya menunjukkan bahwa tidak ada tanggal yang benar-benar bolong — satelit tetap merekam setiap hari dalam rentang waktu tersebut, namun sebagian nilainya kosong (dibahas di bagian berikutnya).</p>
 </section>
@@ -1153,18 +726,10 @@ CO: jumlah hari missing = 1
 <h3>Data yang Hilang<a class="headerlink" href="#data-yang-hilang" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">polutan</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;NO2&quot;</span><span class="p">,</span> <span class="s2">&quot;SO2&quot;</span><span class="p">,</span> <span class="s2">&quot;O3&quot;</span><span class="p">,</span> <span class="s2">&quot;CO&quot;</span><span class="p">]:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">polutan</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;NO2&quot;</span><span class="p">,</span> <span class="s2">&quot;SO2&quot;</span><span class="p">,</span> <span class="s2">&quot;O3&quot;</span><span class="p">,</span> <span class="s2">&quot;CO&quot;</span><span class="p">]:</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;../../data/polutan/</span><span class="si">{</span><span class="n">polutan</span><span class="si">}</span><span class="s2">_Timeseries.csv&quot;</span><span class="p">)</span>
     <span class="n">missing_value</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">polutan</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">polutan</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">missing_value</span><span class="si">}</span><span class="s2"> dari </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2"> baris kosong (</span><span class="si">{</span><span class="n">missing_value</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%)&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>NO2: 66 dari 366 baris kosong (18.03%)
-SO2: 41 dari 366 baris kosong (11.20%)
-O3: 5 dari 366 baris kosong (1.37%)
-CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
@@ -1180,7 +745,7 @@ CO: 40 dari 366 baris kosong (10.93%)
 <h3>NO₂<a class="headerlink" href="#no2" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 <span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
 <span class="kn">from</span> <span class="nn">sklearn.ensemble</span> <span class="kn">import</span> <span class="n">IsolationForest</span>
 
@@ -1199,21 +764,10 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Jumlah outlier: 15
-          date       NO2
-65  2025-11-07  0.000004
-69  2025-11-15  0.000012
-91  2025-12-16  0.000009
-99  2025-12-27  0.000006
-115 2026-01-24  0.000005
-</pre></div>
-</div>
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;NO2&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;NO2&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;NO2&#39;</span><span class="p">],</span>
             <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Outliers (Isolation Forest)&quot;</span><span class="p">)</span>
@@ -1231,16 +785,13 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/e72914a0bf892078f1b67885d7cee746e42c00c1812afef260c724d4c19a64e6.png" src="../../_images/e72914a0bf892078f1b67885d7cee746e42c00c1812afef260c724d4c19a64e6.png" />
-</div>
 </div>
 </section>
 <section id="so2">
 <h3>SO₂<a class="headerlink" href="#so2" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/SO2_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/SO2_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;SO2&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">])</span>
 <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1255,21 +806,10 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Jumlah outlier: 17
-         date       SO2
-7  2025-09-01  0.000394
-11 2025-09-05  0.000352
-49 2025-10-16  0.000219
-56 2025-10-24 -0.000194
-68 2025-11-08 -0.000238
-</pre></div>
-</div>
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;SO2&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;SO2&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;SO2&#39;</span><span class="p">],</span>
             <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Outliers (Isolation Forest)&quot;</span><span class="p">)</span>
@@ -1287,16 +827,13 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/6f6c6b9036132f3b7e86fe1bea3d127fdc0edd98117c41f2eea7741d733551b6.png" src="../../_images/6f6c6b9036132f3b7e86fe1bea3d127fdc0edd98117c41f2eea7741d733551b6.png" />
-</div>
 </div>
 </section>
 <section id="o3">
 <h3>O₃<a class="headerlink" href="#o3" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/O3_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/O3_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;O3&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">])</span>
 <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1311,21 +848,10 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Jumlah outlier: 18
-          date        O3
-128 2026-01-02  0.109903
-129 2026-01-03  0.111480
-148 2026-01-22  0.111499
-152 2026-01-26  0.111518
-176 2026-02-19  0.111644
-</pre></div>
-</div>
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;O3&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;O3&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;O3&#39;</span><span class="p">],</span>
             <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Outliers (Isolation Forest)&quot;</span><span class="p">)</span>
@@ -1343,16 +869,13 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/4ba7315b1abc29ea4d0d77c0c19e43c254d5a68a85fe240a5a28202f5df9fff2.png" src="../../_images/4ba7315b1abc29ea4d0d77c0c19e43c254d5a68a85fe240a5a28202f5df9fff2.png" />
-</div>
 </div>
 </section>
 <section id="co">
 <h3>CO<a class="headerlink" href="#co" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/CO_Timeseries.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/CO_Timeseries.csv&quot;</span><span class="p">)</span>
 <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;CO&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">])</span>
 <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1367,21 +890,10 @@ CO: 40 dari 366 baris kosong (10.93%)
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Jumlah outlier: 17
-         date        CO
-41 2025-10-07  0.038910
-43 2025-10-09  0.036587
-55 2025-10-21  0.034841
-67 2025-11-06  0.020575
-68 2025-11-07  0.023698
-</pre></div>
-</div>
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">df_clean</span><span class="p">[</span><span class="s1">&#39;CO&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;CO&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="n">outliers_if</span><span class="p">[</span><span class="s1">&#39;CO&#39;</span><span class="p">],</span>
             <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Outliers (Isolation Forest)&quot;</span><span class="p">)</span>
@@ -1398,9 +910,6 @@ CO: 40 dari 366 baris kosong (10.93%)
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/328a19a888b5587f67640e5c3e1047e18b2d2fe4d078363a78bc6fe325eaa6ca.png" src="../../_images/328a19a888b5587f67640e5c3e1047e18b2d2fe4d078363a78bc6fe325eaa6ca.png" />
 </div>
 </div>
 </section>
@@ -1430,82 +939,12 @@ CO: 40 dari 366 baris kosong (10.93%)
 <p class="expanded admonition-title">Hide code cell source</p>
 </summary>
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/Polutan_Ngawi.csv&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;../../data/polutan/Polutan_Ngawi.csv&quot;</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </details>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>date</th>
-      <th>NO2</th>
-      <th>SO2</th>
-      <th>O3</th>
-      <th>CO</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2025-08-24</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2025-08-25</td>
-      <td>0.000022</td>
-      <td>0.000017</td>
-      <td>0.116711</td>
-      <td>0.031344</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2025-08-26</td>
-      <td>0.000035</td>
-      <td>-0.000082</td>
-      <td>0.115135</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2025-08-27</td>
-      <td>0.000019</td>
-      <td>0.000085</td>
-      <td>0.116175</td>
-      <td>0.023245</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2025-08-28</td>
-      <td>0.000014</td>
-      <td>0.000074</td>
-      <td>0.113984</td>
-      <td>0.026982</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
 </section>
 </section>
